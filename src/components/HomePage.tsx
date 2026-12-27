@@ -186,7 +186,7 @@ export function HomePage({
               03. Contact &amp; Links
             </h3>
             <p className="text-sm text-ink-secondary leading-relaxed mt-2">
-              Direct phone, email, GitHub, LinkedIn, and a validated message form.
+              Direct phone, email, GitHub, and LinkedIn links.
             </p>
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent mt-5">
               <span>Open contact</span>
