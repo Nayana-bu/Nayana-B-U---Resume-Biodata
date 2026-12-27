@@ -120,14 +120,14 @@ export interface ContactSubmission {
   submittedAt: string;
 }
 
-export const STORAGE_KEY = 'dossier_profile_nayana_v7';
+export const STORAGE_KEY = 'dossier_profile_nayana_v8';
 export const MESSAGES_KEY = 'dossier_messages_nayana_v2';
 
 export const DEFAULT_PROFILE: ProfileData = {
   name: 'Nayana B U',
   headline: '3rd Year Computer Science Student · Aspiring AI Engineer',
   location: 'Shimogga, Karnataka, India',
-  email: 'nayanabumesh@gmail.com',
+  email: 'nayanabumesh22@gmail.com',
   phone: '9972918462',
   website: '',
   github: 'https://github.com/Nayana-bu',

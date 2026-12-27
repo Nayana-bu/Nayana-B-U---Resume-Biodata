@@ -223,16 +223,6 @@ export function ContactPage({ profile }: ContactPageProps) {
               </div>
             </div>
           </div>
-
-          <div className="bg-surface border border-hairline rounded-xl p-6 text-sm space-y-2">
-            <h2 className="font-display text-base font-semibold text-ink">
-              How Messages Reach Me
-            </h2>
-            <p className="text-xs text-ink-secondary leading-relaxed">
-              Messages sent through this form are emailed straight to{' '}
-              <span className="font-medium text-ink">{profile.email}</span> so you can read and reply directly in your inbox—no database needed.
-            </p>
-          </div>
         </div>
 
         {/* Validated Message Form */}
