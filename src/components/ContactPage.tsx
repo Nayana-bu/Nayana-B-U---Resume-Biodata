@@ -246,9 +246,9 @@ export function ContactPage({ profile }: ContactPageProps) {
                 role="status"
                 className="p-4 rounded-lg border border-accent/25 bg-accent-soft text-sm text-ink space-y-1"
               >
-                <p className="font-medium text-accent">Message sent successfully.</p>
+                <p className="font-medium text-accent">Thank you for your message!</p>
                 <p className="text-xs text-ink-secondary leading-relaxed">
-                  Delivered to <span className="font-medium text-ink">{profile.email}</span>. If this is the very first message sent on your live website, open your email inbox and click the one-time activation link from FormSubmit so all future messages arrive automatically.
+                  Your message has been sent to {profile.name} ({profile.email}).
                 </p>
               </div>
             )}
