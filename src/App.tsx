@@ -10,11 +10,8 @@ import { ProjectsPage } from './components/ProjectsPage';
 import { ResumePage } from './components/ResumePage';
 import {
   DEFAULT_PROFILE,
-  loadMessages,
   loadProfile,
-  saveMessages,
   saveProfile,
-  type ContactSubmission,
   type PageId,
   type ProfileData,
 } from './data/profileData';
@@ -39,7 +36,6 @@ function parseHashRoute(): PageId {
 export default function App() {
   const [activePage, setActivePage] = useState<PageId>(() => parseHashRoute());
   const [profile, setProfile] = useState<ProfileData>(() => loadProfile());
-  const [messages, setMessages] = useState<ContactSubmission[]>(() => loadMessages());
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
   const [editOpen, setEditOpen] = useState(false);
   const [editTab, setEditTab] = useState<'identity' | 'resume' | 'biodata' | 'certifications'>('identity');
@@ -80,31 +76,17 @@ export default function App() {
   };
 
   const handleSaveProfile = (updated: ProfileData) => {
-    setProfile(updated);
-    saveProfile(updated);
-  };
-
-  const handleQuickPhotoUpload = (dataUrl: string) => {
-    const updated = { ...profile, portraitUrl: dataUrl };
-    setProfile(updated);
-    saveProfile(updated);
+    const lockedProfile: ProfileData = {
+      ...updated,
+      portraitUrl: DEFAULT_PROFILE.portraitUrl,
+    };
+    setProfile(lockedProfile);
+    saveProfile(lockedProfile);
   };
 
   const handleResetProfile = () => {
     setProfile(DEFAULT_PROFILE);
     saveProfile(DEFAULT_PROFILE);
-  };
-
-  const handleSubmitMessage = (entry: ContactSubmission) => {
-    const updated = [entry, ...messages];
-    setMessages(updated);
-    saveMessages(updated);
-  };
-
-  const handleDeleteMessage = (id: string) => {
-    const updated = messages.filter((m) => m.id !== id);
-    setMessages(updated);
-    saveMessages(updated);
   };
 
   const openEditor = (tab: 'identity' | 'resume' | 'biodata' | 'certifications') => {
@@ -143,7 +125,6 @@ export default function App() {
             profile={profile}
             onEdit={openEditor}
             onPrint={handlePrint}
-            onUploadPhoto={handleQuickPhotoUpload}
           />
         )}
         {activePage === 'projects' && (
@@ -152,14 +133,7 @@ export default function App() {
             onSelectProject={setSelectedProjectId}
           />
         )}
-        {activePage === 'contact' && (
-          <ContactPage
-            profile={profile}
-            messages={messages}
-            onSubmitMessage={handleSubmitMessage}
-            onDeleteMessage={handleDeleteMessage}
-          />
-        )}
+        {activePage === 'contact' && <ContactPage profile={profile} />}
       </main>
 
       <Footer profile={profile} onNavigate={navigate} />

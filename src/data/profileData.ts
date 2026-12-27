@@ -327,6 +327,7 @@ export function loadProfile(): ProfileData {
     return {
       ...DEFAULT_PROFILE,
       ...parsed,
+      portraitUrl: DEFAULT_PROFILE.portraitUrl,
       metrics: {
         ...DEFAULT_PROFILE.metrics,
         ...(parsed.metrics ?? {}),
@@ -351,7 +352,11 @@ export function loadProfile(): ProfileData {
 
 export function saveProfile(profile: ProfileData): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    const lockedProfile: ProfileData = {
+      ...profile,
+      portraitUrl: DEFAULT_PROFILE.portraitUrl,
+    };
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lockedProfile));
   } catch {
     // Storage quota or privacy mode fallback
   }

@@ -1,29 +1,15 @@
-import { Pencil, Printer, Upload } from 'lucide-react';
+import { Pencil, Printer } from 'lucide-react';
 import type { ProfileData } from '../data/profileData';
-import { readUploadedFile } from '../lib/fileHelpers';
 import { SafeImage } from './SafeImage';
 
 interface BiodataPageProps {
   profile: ProfileData;
   onEdit: (tab: 'identity' | 'resume' | 'biodata') => void;
   onPrint: () => void;
-  onUploadPhoto: (dataUrl: string) => void;
 }
 
-export function BiodataPage({ profile, onEdit, onPrint, onUploadPhoto }: BiodataPageProps) {
+export function BiodataPage({ profile, onEdit, onPrint }: BiodataPageProps) {
   const { biodata, family, education } = profile;
-
-  const handleQuickPhoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const { dataUrl } = await readUploadedFile(file, 900);
-      onUploadPhoto(dataUrl);
-    } catch {
-      // Ignore read errors
-    }
-    e.target.value = '';
-  };
 
   const personalRows = [
     { label: 'Full Name', value: biodata.fullName || profile.name },
@@ -97,27 +83,15 @@ export function BiodataPage({ profile, onEdit, onPrint, onUploadPhoto }: Biodata
             </p>
           </div>
 
-          <div className="flex flex-col items-center gap-2 shrink-0">
-            <div className="w-28 h-36 sm:w-32 sm:h-40 rounded-lg overflow-hidden border border-hairline bg-canvas">
-              <SafeImage
-                src={profile.portraitUrl}
-                alt={`Photograph of ${biodata.fullName || profile.name}`}
-                variant="portrait"
-                initials="NB"
-                fallbackLabel={profile.name}
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
-            <label className="no-print inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:text-accent-hover cursor-pointer transition-colors">
-              <Upload className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{profile.portraitUrl ? 'Change photo' : 'Upload photo'}</span>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handleQuickPhoto}
-                className="sr-only"
-              />
-            </label>
+          <div className="w-28 h-36 sm:w-32 sm:h-40 rounded-lg overflow-hidden border border-hairline bg-canvas shrink-0">
+            <SafeImage
+              src={profile.portraitUrl}
+              alt={`Photograph of ${biodata.fullName || profile.name}`}
+              variant="portrait"
+              initials="NB"
+              fallbackLabel={profile.name}
+              className="w-full h-full object-cover object-top"
+            />
           </div>
         </header>
 

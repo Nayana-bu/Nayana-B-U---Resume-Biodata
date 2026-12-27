@@ -59,18 +59,6 @@ export function EditProfileDrawer({
 
   if (!open) return null;
 
-  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    try {
-      const { dataUrl } = await readUploadedFile(file, 900);
-      setDraft((prev) => ({ ...prev, portraitUrl: dataUrl }));
-    } catch {
-      // Ignore read errors
-    }
-    e.target.value = '';
-  };
-
   const handleCertFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -194,7 +182,7 @@ export function EditProfileDrawer({
         <div className="px-6 py-3 border-b border-hairline bg-canvas/60 flex flex-wrap items-center gap-1 shrink-0">
           {(
             [
-              { id: 'identity', label: 'Photo & Info' },
+              { id: 'identity', label: 'Info' },
               { id: 'resume', label: 'Resume' },
               { id: 'certifications', label: 'Certifications' },
               { id: 'biodata', label: 'Biodata' },
@@ -223,32 +211,17 @@ export function EditProfileDrawer({
                 <div className="w-16 h-20 rounded-md overflow-hidden border border-hairline bg-canvas shrink-0">
                   <SafeImage
                     src={draft.portraitUrl}
-                    alt="Current portrait"
+                    alt="Locked profile portrait"
                     variant="portrait"
                     initials="NB"
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
-                <div className="flex flex-col items-start gap-2">
-                  <label className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-ink bg-canvas border border-hairline rounded-md hover:border-ink/30 cursor-pointer">
-                    <Upload className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
-                    <span>{draft.portraitUrl ? 'Change Photo' : 'Upload Your Photo'}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      onChange={handlePhotoUpload}
-                      className="sr-only"
-                    />
-                  </label>
-                  {draft.portraitUrl && (
-                    <button
-                      type="button"
-                      onClick={() => setDraft({ ...draft, portraitUrl: '' })}
-                      className="text-[11px] text-ink-muted hover:text-ink cursor-pointer"
-                    >
-                      Remove photo
-                    </button>
-                  )}
+                <div className="space-y-1">
+                  <p className="text-xs font-medium text-ink">Profile photo is locked</p>
+                  <p className="text-[11px] text-ink-muted leading-relaxed">
+                    To protect your identity, visitors cannot change or remove your biodata photo from the website.
+                  </p>
                 </div>
               </div>
 
