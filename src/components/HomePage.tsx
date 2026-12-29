@@ -183,10 +183,10 @@ export function HomePage({
           >
             <Mail className="w-5 h-5 text-accent" aria-hidden="true" />
             <h3 className="font-display text-xl font-semibold text-ink mt-4 group-hover:text-accent transition-colors">
-              03. Contact &amp; Links
+              03. Contact &amp; Inquiries
             </h3>
             <p className="text-sm text-ink-secondary leading-relaxed mt-2">
-              Direct phone, email, GitHub, and LinkedIn links.
+              Direct phone, email, GitHub, LinkedIn, and a message form.
             </p>
             <span className="inline-flex items-center gap-1.5 text-xs font-medium text-accent mt-5">
               <span>Open contact</span>

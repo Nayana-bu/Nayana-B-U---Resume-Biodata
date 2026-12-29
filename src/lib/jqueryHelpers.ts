@@ -78,18 +78,12 @@ export function validateContactForm(fields: {
   message: string;
 }): ValidationErrors {
   const errors: ValidationErrors = {};
-  if (!fields.name.trim() || fields.name.trim().length < 2) {
-    errors.name = 'Please enter your full name (at least 2 characters).';
-  }
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!fields.email.trim() || !emailRegex.test(fields.email.trim())) {
+  if (fields.email.trim() && !emailRegex.test(fields.email.trim())) {
     errors.email = 'Please enter a valid email address.';
   }
-  if (!fields.subject.trim() || fields.subject.trim().length < 3) {
-    errors.subject = 'Please add a short subject line.';
-  }
-  if (!fields.message.trim() || fields.message.trim().length < 10) {
-    errors.message = 'Please write at least 10 characters in your message.';
+  if (!fields.message.trim()) {
+    errors.message = 'Please enter a message.';
   }
   return errors;
 }
