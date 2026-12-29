@@ -17,7 +17,6 @@ export function ContactPage({ profile }: ContactPageProps) {
   const [errors, setErrors] = useState<ValidationErrors>({});
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
   const [submitState, setSubmitState] = useState<SubmitState>('idle');
-  const [errorNote, setErrorNote] = useState('');
   const [lastDraft, setLastDraft] = useState<{
     name: string;
     email: string;
@@ -69,7 +68,6 @@ export function ContactPage({ profile }: ContactPageProps) {
 
     setLastDraft(draft);
     setSubmitState('sending');
-    setErrorNote('');
 
     try {
       const endpoint = `https://formsubmit.co/ajax/${encodeURIComponent(profile.email)}`;
@@ -105,16 +103,9 @@ export function ContactPage({ profile }: ContactPageProps) {
         setSubmitState('sent');
       } else {
         setSubmitState('error');
-        setErrorNote(
-          data?.message ||
-            'Could not send automatically right now. Please tap the Email App button below to send your message.'
-        );
       }
     } catch {
       setSubmitState('error');
-      setErrorNote(
-        'Could not send automatically right now. Please tap the Email App button below to send your message directly.'
-      );
     }
   };
 
@@ -261,14 +252,10 @@ export function ContactPage({ profile }: ContactPageProps) {
             )}
 
             {submitState === 'error' && (
-              <div
-                role="alert"
-                className="p-4 rounded-lg border border-red-200 bg-red-50 text-sm space-y-3"
-              >
-                <p className="text-xs text-red-700 leading-relaxed">{errorNote}</p>
+              <div className="pt-1">
                 <a
                   href={buildMailtoHref(fallbackDraft)}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-accent rounded-md hover:bg-accent-hover transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-white bg-accent rounded-md hover:bg-accent-hover transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Send via Email App</span>
